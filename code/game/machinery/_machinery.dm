@@ -210,12 +210,21 @@
 		if(uses_integrity)
 			var/healthpercent = (atom_integrity / max_integrity) * 100
 			switch(healthpercent)
-				if(50 to 99)
+				if(80 to 99)
+					. += "It almost looks intact."
+				if(70 to 80)
 					. += "It looks slightly damaged."
-				if(25 to 50)
+				if(60 to 70)
+					. += "It looks damaged."
+				if(40 to 60)
+					. += "It looks quite damaged."
+				if(25 to 40)
 					. += "It appears heavily damaged."
-				if(0 to 25)
-					. += "<span class='warning'>It's falling apart!</span>"
+				if(10 to 25)
+					. += "It appears heavily damaged and crumbling!"
+				if(1 to 10)
+					. +=  "<span class='warning'>It's falling apart!</span>"
+
 //	if(user.research_scanner && component_parts)
 //		. += display_parts(user, TRUE)
 

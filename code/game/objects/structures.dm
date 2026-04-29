@@ -154,12 +154,20 @@
 	if(uses_integrity)
 		var/healthpercent = (atom_integrity / max_integrity) * 100
 		switch(healthpercent)
-			if(50 to 99)
+			if(80 to 99)
+				return "It almost looks intact."
+			if(70 to 80)
 				return "It looks slightly damaged."
-			if(25 to 50)
+			if(60 to 70)
+				return "It looks damaged."
+			if(40 to 60)
+				return "It looks quite damaged."
+			if(25 to 40)
 				return "It appears heavily damaged."
-			if(1 to 25)
-				return span_warning("It's falling apart!")
+			if(10 to 25)
+				return "It appears heavily damaged and crumbling!"
+			if(1 to 10)
+				return  "<span class='warning'>It's falling apart!</span>"
 
 /obj/structure/onZImpact(turf/impacted_turf, levels, impact_flags)
 	. = ..()
